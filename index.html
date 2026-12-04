@@ -1,0 +1,441 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kuis ASAS Seni Musik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: satu kolom terpusat; panggung (stage) gelap untuk judul, kartu soal terang di atasnya */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --ink:#1b2033; --muted:#5d647a; --line:#dde0ea;
+  --stage:#1d2440; --stage-ink:#f4f1e8; --brass:#c8952e; --brass-soft:#f6ecd6;
+  --go:#1f9d55; --go-ink:#ffffff; --ok:#1f9d55; --ok-soft:#e3f5ea; --bad:#d23c3c; --bad-soft:#fbe6e6;
+  --doubt:#e0a106; --doubt-soft:#fff3d1; --sel:#2f5bd3; --sel-soft:#e7edfc;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --ink:#e9ebf2; --muted:#a3a9bd; --line:#2d3448;
+  --stage:#0c0f1a; --stage-ink:#f4f1e8; --brass:#e0b257; --brass-soft:#3a2f17;
+  --go:#25b062; --go-ink:#ffffff; --ok:#3fcf7d; --ok-soft:#173826; --bad:#ff6b6b; --bad-soft:#3d1b1e;
+  --doubt:#f2bb2f; --doubt-soft:#3b3014; --sel:#7ea0ff; --sel-soft:#1f2a4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --ink:#e9ebf2; --muted:#a3a9bd; --line:#2d3448;
+  --stage:#0c0f1a; --stage-ink:#f4f1e8; --brass:#e0b257; --brass-soft:#3a2f17;
+  --go:#25b062; --go-ink:#ffffff; --ok:#3fcf7d; --ok-soft:#173826; --bad:#ff6b6b; --bad-soft:#3d1b1e;
+  --doubt:#f2bb2f; --doubt-soft:#3b3014; --sel:#7ea0ff; --sel-soft:#1f2a4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+
+/* Halaman awal */
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:18px;padding:28px 24px;position:relative;overflow:hidden}
+.staff{position:absolute;inset:auto 0 18px 0;height:42px;opacity:.18;background:repeating-linear-gradient(to bottom,var(--stage-ink) 0 1px,transparent 1px 10px)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.stage h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-top:6px;line-height:1.15}
+.stage p{margin:10px 0 0;opacity:.85;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative}
+.meta span{border:1px solid color-mix(in srgb,var(--stage-ink) 30%,transparent);border-radius:999px;padding:3px 12px;font-size:.85rem}
+.section-title{font-size:1.25rem;margin:28px 0 12px}
+.mat-list{display:grid;gap:12px}
+.mat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mat h3{font-size:1.05rem;display:flex;gap:10px;align-items:baseline}
+.mat h3 b{color:var(--brass);font-variant-numeric:tabular-nums}
+.mat p{margin:4px 0 8px;color:var(--muted);font-size:.93rem}
+.nums{display:flex;flex-wrap:wrap;gap:5px}
+.nums span{font-size:.78rem;font-variant-numeric:tabular-nums;background:var(--brass-soft);color:var(--ink);border-radius:6px;padding:1px 7px;font-weight:600}
+.howto{margin-top:18px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted)}
+.howto ul{margin:6px 0 0;padding-left:20px}
+.btn-start{display:block;width:100%;margin-top:22px;background:var(--go);color:var(--go-ink);border:0;border-radius:14px;padding:16px;font-size:1.25rem;font-weight:800;font-family:var(--f-display);letter-spacing:.04em;box-shadow:0 6px 0 color-mix(in srgb,var(--go) 60%,#000)}
+.btn-start:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--go) 60%,#000)}
+
+/* Kuis */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .sub{font-weight:700;font-family:var(--f-display);font-size:1.05rem}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress i{display:block;height:100%;background:var(--brass);width:0;transition:width .3s}
+.stats{display:flex;gap:14px;font-size:.85rem;color:var(--muted);flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats b.ok{color:var(--ok)} .stats b.bad{color:var(--bad)} .stats b.dt{color:var(--doubt)}
+.btn-list{background:var(--surface);border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:7px 14px;font-weight:700}
+.btn-list[aria-expanded="true"]{background:var(--ink);color:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.cell{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:4px 0;display:flex;flex-direction:column;align-items:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.cell .n{font-weight:700;font-size:.92rem}
+.cell .l{font-size:.75rem;font-weight:700;min-height:1em;text-transform:lowercase}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok)} .cell.ok .l{color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad)} .cell.bad .l{color:var(--bad)}
+.cell.doubt{box-shadow:inset 0 -4px 0 var(--doubt)}
+.cell.cur{outline:2.5px solid var(--sel);outline-offset:1px}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.qnum{font-family:var(--f-display);font-weight:800;font-size:1.15rem}
+.tag{background:var(--brass-soft);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700;margin-left:auto;text-align:right}
+.qtext{margin:12px 0 14px;font-size:1.02rem}
+.qtext table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+.qtext th,.qtext td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.qtext th{background:var(--bg)}
+.tbl{overflow-x:auto}
+.qtext .box{background:var(--bg);border-left:4px solid var(--brass);border-radius:8px;padding:8px 12px;margin:8px 0}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--sel);background:var(--sel-soft)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--muted);font-weight:700;font-size:.88rem;text-transform:lowercase}
+.opt span:last-child{min-width:0;padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)} .opt.correct .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.picked{border-color:var(--sel);background:var(--sel-soft)} .opt.picked .k{background:var(--sel);border-color:var(--sel);color:#fff}
+.cell.picked{background:var(--sel-soft);border-color:var(--sel)} .cell.picked .l{color:var(--sel)}
+.check{display:block;width:100%;margin-top:14px;background:var(--sel);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:1.02rem}
+.check:disabled{opacity:.45;cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;border:1.5px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb .v{font-weight:800;font-family:var(--f-display);font-size:1.05rem}
+.fb.ok .v{color:var(--ok)} .fb.bad .v{color:var(--bad)}
+.fb p{margin:6px 0 0;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+.nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.nav button{flex:1 1 120px;border-radius:12px;padding:11px 10px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.nav .doubt-btn{border-color:var(--doubt)}
+.nav .doubt-btn[aria-pressed="true"]{background:var(--doubt);color:#1b1b1b}
+.nav .next{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.nav button:disabled{opacity:.4;cursor:default}
+.finish{margin-top:12px;width:100%;background:var(--brass);color:#1b1b1b;border:0;border-radius:12px;padding:12px;font-weight:800}
+
+/* Hasil */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.score div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.score b{display:block;font-family:var(--f-display);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.score small{color:var(--muted)}
+.big{font-size:3.4rem!important;color:var(--brass)}
+.perm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.bar .lab{flex:0 0 46%;min-width:0}
+.bar .tr{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--ok)}
+.bar .pc{flex:0 0 64px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.filter button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.88rem}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rev{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.rev.ok{border-left-color:var(--ok)} .rev.bad{border-left-color:var(--bad)} .rev.none{border-left-color:var(--muted)}
+.rev .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.rev .st.ok{color:var(--ok)} .rev .st.bad{color:var(--bad)} .rev .st.none{color:var(--muted)}
+.rev .q{margin:6px 0;font-size:.95rem}
+.rev .a{font-size:.92rem}
+.rev .e{font-size:.92rem;color:var(--muted);margin-top:6px}
+.again{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.again button{flex:1 1 160px;border-radius:12px;padding:12px;font-weight:800;border:0}
+.again .g{background:var(--go);color:var(--go-ink)} .again .s{background:var(--ink);color:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const T = s => s; // penanda teks
+const MATERI = [
+  {t:"Unsur-Unsur Musik", d:"Dinamika (crescendo, tanda pp–ff), ritme & pola ritme, melodi, tempo (Adagio, dll.), warna bunyi (timbre), artikulasi legato–staccato, tangga nada pentatonik, bentuk lagu A-A-B-A, birama 3/4 & 4/4, menghitung ketukan, durasi, dan kepadatan ritme.", n:[1,2,3,5,6,7,8,9,10,11,12,13,14,15,22,28]},
+  {t:"Teknik Vokal", d:"Intonasi (ketepatan tinggi-rendah nada) dan teknik pernapasan (diafragma).", n:[4,36]},
+  {t:"Apresiasi Lagu", d:"Makna syair lagu wajib, tema lagu daerah, judul lagu & pencipta, fakta vs opini, latar belakang lagu perjuangan, nilai karakter, klasifikasi tema, kritik musik, makna & unsur musik, asal daerah lagu, laporan apresiasi, aransemen lagu daerah.", n:[16,17,18,19,20,21,23,24,25,26,27,29,30]},
+  {t:"Bentuk & Teknik Penyajian Musik", d:"Penyajian vokal (solo, duet, trio, kuartet), jenis penyajian menurut sumber bunyi, teknik penyajian berkelompok, interpretasi partitur, paduan suara SATB, musik ansambel & ansambel angklung.", n:[31,32,33,34,39,40,41,42,43]},
+  {t:"Pergelaran Musik", d:"Unsur pendukung pergelaran, penyelarasan nada, ekspresi & penjiwaan, tahapan persiapan, jadwal latihan, gladi bersih, kepanitiaan, etika & sikap panggung, tahapan sebelum–saat–sesudah tampil, evaluasi & tindak lanjut.", n:[35,37,38,44,45,46,47,48,49,50]}
+];
+
+const Q = [
+/*1*/{m:"Dinamika Musik (Crescendo)",q:`Pada partitur lagu yang akan dinyanyikan kelas IX terdapat tanda <b>cresc.</b> (lambangnya &lt;) di awal bagian reff. Cara menyanyikan bagian tersebut yang benar adalah …`,
+o:["Suara dinyanyikan makin lama makin lembut","Suara dinyanyikan makin lama makin keras","Suara dinyanyikan keras secara tiba-tiba lalu lembut","Suara dinyanyikan dengan tempo makin lama makin cepat"],a:1,
+e:"Crescendo (cresc. / &lt;) adalah tanda dinamika yang berarti makin lama makin keras. Kebalikannya adalah decrescendo/diminuendo (&gt;) yang berarti makin lama makin lembut. Dinamika berkaitan dengan keras-lembutnya suara, bukan cepat-lambatnya (itu tempo)."},
+/*2*/{m:"Unsur Musik (Ritme)",q:`Saat menonton pertunjukan kesenian daerah, Rani memperhatikan bunyi kendang yang dipukul dengan panjang-pendek bunyi yang teratur dan terus berulang sehingga penonton ikut menghentakkan kaki. Unsur musik yang diamati Rani disebut ritme, yaitu …`,
+o:["Tinggi rendahnya nada yang tersusun membentuk lagu","Keras lembutnya suara dalam lagu","Rangkaian gerak/bunyi dengan panjang-pendek yang teratur dan berulang","Warna suara yang khas dari setiap alat musik"],a:2,
+e:"Ritme (irama) adalah rangkaian gerak bunyi dengan panjang-pendek yang teratur dan berulang, yang menjadi dasar ketukan sebuah lagu. Tinggi-rendah nada berurutan adalah melodi, keras-lembut adalah dinamika, dan warna suara adalah timbre."},
+/*3*/{m:"Unsur Musik (Melodi)",q:`Ketika menyanyikan lagu daerah "Ampar-Ampar Pisang", siswa merasakan nada-nada yang naik turun secara berurutan sehingga lagu mudah diingat dan dinyanyikan. Unsur musik yang dimaksud adalah …`,
+o:["Melodi, yaitu susunan nada tinggi-rendah yang berurutan dan membentuk lagu","Harmoni, yaitu perpaduan beberapa nada yang dibunyikan bersamaan","Tempo, yaitu cepat lambatnya lagu","Birama, yaitu kelompok ketukan yang berulang"],a:0,
+e:"Melodi adalah rangkaian nada-nada (tinggi-rendah) yang tersusun berurutan dan memiliki makna musikal sehingga membentuk lagu. Harmoni adalah nada-nada yang dibunyikan bersamaan (akor), tempo adalah kecepatan, dan birama adalah pengelompokan ketukan."},
+/*4*/{m:"Teknik Vokal (Intonasi)",q:`Saat latihan paduan suara, pelatih mendengar banyak anggota menyanyi <i>fals</i> (nada terlalu tinggi atau terlalu rendah dari seharusnya). Langkah latihan yang paling tepat untuk memperbaiki masalah tersebut adalah …`,
+o:["Menyanyi lebih keras agar suara terdengar jelas","Mempercepat tempo agar kesalahan tidak terdengar","Berlatih menirukan nada dari alat musik (piano/pianika) secara perlahan, mulai dari tangga nada lalu per frase lagu","Mengganti lagu dengan lagu yang lebih mudah"],a:2,
+e:"Intonasi adalah ketepatan membidik tinggi-rendah nada. Untuk memperbaikinya, penyanyi dilatih mendengarkan lalu menirukan nada dari alat musik acuan (piano/pianika) secara perlahan—dimulai dari tangga nada (do-re-mi …), lalu potongan frase lagu—hingga nadanya tepat. Menyanyi lebih keras atau lebih cepat tidak memperbaiki ketepatan nada."},
+/*5*/{m:"Birama 4/4 dan Pola Ritme",q:`Perhatikan tabel nilai ketukan dalam lagu berbirama 4/4 berikut.<div class="tbl"><table><tr><th>Birama</th><th>Susunan nilai not (ketukan)</th></tr><tr><td>I</td><td>1 + 1 + 1 + 1</td></tr><tr><td>II</td><td>2 + 1 + 1</td></tr><tr><td>III</td><td>1 + ½ + ½ + 1 + 2</td></tr><tr><td>IV</td><td>½ + ½ + 1 + 2</td></tr></table></div>Birama yang <b>belum sesuai</b> dengan sukat 4/4 adalah …`,
+o:["Birama I","Birama II","Birama III","Birama IV"],a:2,
+e:"Birama 4/4 berarti setiap birama berisi 4 ketukan. Hitungan: I = 4 ✓, II = 4 ✓, III = 1+½+½+1+2 = 5 ✗ (kelebihan 1 ketuk), IV = ½+½+1+2 = 4 ✓. Jadi birama III tidak sesuai."},
+/*6*/{m:"Tempo Musik (Adagio)",q:`Di awal partitur lagu tertulis petunjuk tempo <b>Adagio</b>. Artinya lagu dinyanyikan dengan tempo …`,
+o:["Sangat cepat","Sedang","Cepat dan riang","Lambat"],a:3,
+e:"Adagio artinya lambat. Istilah tempo lain: Largo (sangat lambat), Andante (sedang, seperti orang berjalan), Moderato (sedang), Allegro (cepat), Presto (sangat cepat)."},
+/*7*/{m:"Analisis Unsur Musik",q:`Lagu "Bagimu Negeri" dibawakan oleh dua kelompok.<div class="box">Kelompok A: tempo lambat, suara lembut, nada-nada disambung halus.<br>Kelompok B: tempo agak cepat, suara keras, penuh semangat.</div>Melodi dan syair kedua penampilan sama. Analisis yang tepat tentang perbedaan kedua penampilan adalah …`,
+o:["Keduanya berbeda melodi sehingga suasananya berbeda","Perbedaan terletak pada tempo dan dinamika sehingga suasana yang tercipta berbeda: A khidmat, B bersemangat","Perbedaan terletak pada tangga nada yang digunakan","Kelompok B salah karena lagu wajib harus dinyanyikan lambat"],a:1,
+e:"Karena melodi dan syair sama, perbedaannya ada pada unsur ekspresi: tempo (lambat vs agak cepat) dan dinamika (lembut vs keras), juga artikulasi (A legato). Unsur-unsur ini membentuk suasana: A terasa khidmat/haru, B terasa bersemangat. Perbedaan tafsir seperti ini wajar selama makna lagu tetap tersampaikan."},
+/*8*/{m:"Tanda Dinamika",q:`Perhatikan tanda dinamika pada bagian-bagian lagu berikut.<div class="tbl"><table><tr><th>Bagian</th><th>Tanda dinamika</th></tr><tr><td>A</td><td><i>f</i> (forte)</td></tr><tr><td>B</td><td><i>pp</i> (pianissimo)</td></tr><tr><td>C</td><td><i>mf</i> (mezzo forte)</td></tr><tr><td>D</td><td><i>p</i> (piano)</td></tr></table></div>Urutan bagian lagu dari yang paling lembut hingga paling keras adalah …`,
+o:["B – D – C – A","D – B – C – A","B – C – D – A","A – C – D – B"],a:0,
+e:"Urutan tanda dinamika dari paling lembut ke paling keras: pp (sangat lembut) → p (lembut) → mp (agak lembut) → mf (agak keras) → f (keras) → ff (sangat keras). Jadi: B (pp) – D (p) – C (mf) – A (f)."},
+/*9*/{m:"Warna Bunyi (Timbre)",q:`Dalam percobaan, nada C yang sama dibunyikan pada piano, gitar, dan suling. Meskipun tinggi nadanya sama, ketiga bunyi terdengar berbeda. Penyebab perbedaan tersebut adalah …`,
+o:["Perbedaan tempo saat memainkan","Perbedaan tinggi rendah nada","Perbedaan dinamika yang digunakan","Perbedaan timbre karena bahan, bentuk, dan cara membunyikan sumber bunyinya berbeda"],a:3,
+e:"Timbre (warna bunyi) adalah ciri khas bunyi setiap sumber suara. Piano berbunyi karena senar dipukul palu, gitar karena senar dipetik, suling karena udara ditiup. Bahan, bentuk, dan cara membunyikan yang berbeda menghasilkan warna bunyi berbeda walaupun nadanya sama."},
+/*10*/{m:"Ketukan dan Tempo",q:`Perhatikan data tiga lagu berikut (tempo dalam ketukan per menit/bpm).<div class="tbl"><table><tr><th>Lagu</th><th>Jumlah ketukan</th><th>Tempo</th></tr><tr><td>P</td><td>120</td><td>60 bpm</td></tr><tr><td>Q</td><td>180</td><td>90 bpm</td></tr><tr><td>R</td><td>200</td><td>80 bpm</td></tr></table></div>Pernyataan yang benar adalah …`,
+o:["Lagu Q paling lama karena ketukannya banyak","Lagu P dan Q sama-sama 2 menit, sedangkan lagu R paling lama yaitu 2,5 menit","Lagu R paling singkat karena temponya sedang","Ketiga lagu memiliki durasi yang sama"],a:1,
+e:"Durasi = jumlah ketukan ÷ tempo. P = 120 ÷ 60 = 2 menit; Q = 180 ÷ 90 = 2 menit; R = 200 ÷ 80 = 2,5 menit. Jadi P dan Q sama panjang, R paling lama."},
+/*11*/{m:"Artikulasi (Legato & Staccato)",q:`Sebuah lagu memiliki dua bagian. Bagian pertama bersuasana sedih dan tenang, bagian kedua bersuasana riang dan lincah. Penerapan artikulasi yang sesuai adalah …`,
+o:["Bagian pertama legato (nada disambung halus), bagian kedua staccato (nada dinyanyikan pendek-pendek terputus)","Bagian pertama staccato, bagian kedua legato","Kedua bagian dinyanyikan staccato","Kedua bagian dinyanyikan legato"],a:0,
+e:"Artikulasi adalah cara mengucapkan/membunyikan nada. Legato = nada disambung halus tanpa putus, cocok untuk suasana tenang, sedih, khidmat. Staccato = nada dibunyikan pendek-pendek dan terputus, cocok untuk suasana riang, lincah, jenaka."},
+/*12*/{m:"Tangga Nada Pentatonik",q:`Perhatikan susunan nada dua lagu berikut.<div class="box">Lagu X: do – re – mi – sol – la<br>Lagu Y: do – re – mi – fa – sol – la – si</div>Lagu yang bertangga nada pentatonik dan selisih jumlah nada kedua lagu adalah …`,
+o:["Lagu Y; selisih 2 nada","Lagu X; selisih 3 nada","Lagu X; selisih 2 nada","Lagu Y; selisih 3 nada"],a:2,
+e:"Tangga nada pentatonik terdiri atas 5 nada pokok (penta = lima), sering dipakai pada lagu daerah dan gamelan. Lagu X punya 5 nada → pentatonik. Lagu Y punya 7 nada → diatonik. Selisih = 7 − 5 = 2 nada."},
+/*13*/{m:"Bentuk Lagu (A-A-B-A)",q:`Sebuah lagu berbentuk <b>A – A – B – A</b>. Setiap bagian terdiri atas 8 birama. Letak bagian B dan total birama seluruh bagian A adalah …`,
+o:["Bagian B di birama 9–16; total birama A = 24","Bagian B di birama 17–24; total birama A = 24","Bagian B di birama 17–24; total birama A = 16","Bagian B di birama 25–32; total birama A = 24"],a:1,
+e:"Urutan: A (birama 1–8), A (9–16), B (17–24), A (25–32). Bagian B di urutan ketiga yaitu birama 17–24. Bagian A muncul 3 kali, 3 × 8 = 24 birama. Bagian B biasanya merupakan reff/bagian kontras."},
+/*14*/{m:"Birama 3/4 dan Tempo",q:`Sebuah lagu bersukat <b>3/4</b> terdiri atas 32 birama dan dimainkan dengan tempo 96 ketukan per menit. Jumlah ketukan dan lama lagu tersebut adalah …`,
+o:["128 ketukan; 1 menit 20 detik","96 ketukan; 2 menit","32 ketukan; 3 menit","96 ketukan; 1 menit"],a:3,
+e:"Birama 3/4 → tiap birama 3 ketukan. Jumlah ketukan = 32 × 3 = 96 ketukan. Lama lagu = 96 ÷ 96 = 1 menit."},
+/*15*/{m:"Tempo, Dinamika, & Suasana",q:`Perhatikan tabel bagian lagu berikut.<div class="tbl"><table><tr><th>Bagian</th><th>Tempo</th><th>Dinamika</th></tr><tr><td>1</td><td>Andante</td><td>p</td></tr><tr><td>2</td><td>Allegro</td><td>f</td></tr><tr><td>3</td><td>Largo</td><td>pp</td></tr></table></div>Kesimpulan perubahan suasana lagu yang tepat adalah …`,
+o:["Riang → sedih → bersemangat","Bersemangat → tenang → riang","Tenang → bersemangat → khidmat/sendu","Sedih → tenang → riang"],a:2,
+e:"Bagian 1: Andante (sedang) + p (lembut) → tenang. Bagian 2: Allegro (cepat) + f (keras) → bersemangat/gembira. Bagian 3: Largo (sangat lambat) + pp (sangat lembut) → khidmat/sendu. Tempo dan dinamika sangat menentukan suasana lagu."},
+/*16*/{m:"Apresiasi Lagu Wajib",q:`Perhatikan uraian isi syair sebuah lagu wajib nasional berikut.<div class="box">Syair lagu menggambarkan tanah air sebagai pusaka (warisan) berharga yang abadi, yang selalu dipuja oleh bangsanya sejak dahulu, dan menjadi tempat berlindung sampai akhir hayat.</div>Makna utama syair lagu tersebut adalah …`,
+o:["Ajakan untuk merantau ke negeri orang","Kecintaan dan kebanggaan terhadap tanah air","Kesedihan atas gugurnya para pahlawan","Ajakan bergotong royong membangun desa"],a:1,
+e:"Uraian tersebut sesuai dengan isi lagu \"Indonesia Pusaka\" karya Ismail Marzuki. Makna utamanya adalah rasa cinta, bangga, dan setia kepada tanah air Indonesia sebagai warisan berharga yang harus dijaga."},
+/*17*/{m:"Apresiasi Lagu Daerah",q:`Lagu daerah Jawa Tengah "Gundul-Gundul Pacul" berisi gambaran seorang pemimpin yang sombong dan tidak berhati-hati membawa amanah rakyat, sehingga amanah itu tumpah dan berantakan. Tema lagu tersebut adalah …`,
+o:["Nasihat tentang kepemimpinan dan amanah","Keindahan alam pedesaan","Kerinduan kepada kampung halaman","Kegembiraan anak-anak bermain"],a:0,
+e:"Tema adalah gagasan pokok lagu. \"Gundul-Gundul Pacul\" berisi nasihat bahwa pemimpin harus rendah hati dan bertanggung jawab menjaga amanah rakyat. Jadi temanya nasihat tentang kepemimpinan."},
+/*18*/{m:"Judul Lagu dan Penciptanya",q:`Perhatikan pasangan judul lagu dan penciptanya berikut.<div class="tbl"><table><tr><th>No</th><th>Judul Lagu</th><th>Pencipta</th></tr><tr><td>1</td><td>Indonesia Raya</td><td>W.R. Supratman</td></tr><tr><td>2</td><td>Bagimu Negeri</td><td>Kusbini</td></tr><tr><td>3</td><td>Garuda Pancasila</td><td>Sudharnoto</td></tr><tr><td>4</td><td>Rayuan Pulau Kelapa</td><td>C. Simanjuntak</td></tr></table></div>Pasangan yang <b>tidak tepat</b> adalah nomor …`,
+o:["1","2","3","4"],a:3,
+e:"\"Rayuan Pulau Kelapa\" diciptakan oleh Ismail Marzuki, bukan C. Simanjuntak. C. Simanjuntak menciptakan lagu \"Maju Tak Gentar\". Pasangan nomor 1, 2, dan 3 sudah benar."},
+/*19*/{m:"Analisis & Apresiasi Lagu",q:`Perhatikan kartu analisis lagu berikut.<div class="box">(1) Judul: Bengawan Solo<br>(2) Pencipta: Gesang<br>(3) Birama: 4/4<br>(4) Menurut saya melodinya sangat indah dan menyentuh hati</div>Pernyataan yang merupakan <b>tanggapan pribadi (opini)</b>, bukan data identitas lagu, adalah nomor …`,
+o:["(1)","(2)","(3)","(4)"],a:3,
+e:"Data identitas lagu adalah fakta yang dapat dibuktikan: judul, pencipta, birama, asal daerah, tempo. Pernyataan (4) memakai kata \"menurut saya\" dan berisi penilaian perasaan (indah, menyentuh hati), sehingga termasuk opini/tanggapan pribadi."},
+/*20*/{m:"Latar Belakang Lagu Perjuangan",q:`Lagu "Gugur Bunga" diciptakan Ismail Marzuki untuk mengenang para pejuang yang gugur membela kemerdekaan. Manfaat memahami latar belakang penciptaan lagu tersebut bagi penyanyi adalah …`,
+o:["Penyanyi bisa mengubah syair sesuai keinginan","Penyanyi cukup menghafal not tanpa memahami isi","Penyanyi dapat menghayati makna lagu sehingga membawakannya dengan ekspresi yang tepat dan menghargai jasa pahlawan","Penyanyi dapat menyanyikan lagu dengan tempo cepat agar bersemangat"],a:2,
+e:"Memahami latar belakang lagu membantu penyanyi menangkap makna dan suasana yang ingin disampaikan pencipta. Dengan begitu, penyanyi dapat memilih ekspresi, tempo, dan dinamika yang tepat (khidmat, haru) serta menumbuhkan rasa hormat kepada para pahlawan."},
+/*21*/{m:"Nilai Karakter dalam Lagu",q:`Lagu "Satu Nusa Satu Bangsa" karya L. Manik menyatakan bahwa seluruh rakyat Indonesia adalah satu nusa, satu bangsa, dan satu bahasa yang harus dibela bersama. Nilai karakter yang terkandung dalam lagu tersebut adalah …`,
+o:["Persatuan dan kesatuan","Kemandirian","Rasa ingin tahu","Kreativitas"],a:0,
+e:"Isi lagu menekankan bahwa bangsa Indonesia, meskipun beragam, adalah satu kesatuan. Nilai karakter utamanya adalah persatuan dan kesatuan serta cinta tanah air."},
+/*22*/{m:"Kepadatan Ritme",q:`Perhatikan data dua lagu berikut.<div class="tbl"><table><tr><th>Lagu</th><th>Jumlah not</th><th>Jumlah birama</th></tr><tr><td>A</td><td>96</td><td>16</td></tr><tr><td>B</td><td>120</td><td>24</td></tr></table></div>Kesimpulan yang tepat tentang kepadatan ritme kedua lagu adalah …`,
+o:["Lagu B lebih padat, selisih 1 not per birama","Lagu A lebih padat, selisih 1 not per birama","Kedua lagu sama padatnya","Lagu A lebih padat, selisih 2 not per birama"],a:1,
+e:"Kepadatan ritme = jumlah not ÷ jumlah birama. Lagu A = 96 ÷ 16 = 6 not/birama. Lagu B = 120 ÷ 24 = 5 not/birama. Lagu A lebih padat dengan selisih 6 − 5 = 1 not per birama. Makin padat ritme, lagu biasanya terasa makin ramai/lincah."},
+/*23*/{m:"Klasifikasi Tema Lagu",q:`Kelas IX-B mengumpulkan koleksi lagu sebagai berikut.<div class="tbl"><table><tr><th>Tema</th><th>Jumlah lagu</th></tr><tr><td>Wajib nasional/perjuangan</td><td>16</td></tr><tr><td>Lagu daerah</td><td>12</td></tr><tr><td>Lagu anak</td><td>8</td></tr><tr><td>Lagu keagamaan</td><td>4</td></tr></table></div>Persentase lagu wajib nasional, persentase lagu daerah, dan selisihnya adalah …`,
+o:["40%, 30%, selisih 10%","40%, 25%, selisih 15%","16%, 12%, selisih 4%","35%, 30%, selisih 5%"],a:0,
+e:"Total lagu = 16 + 12 + 8 + 4 = 40. Wajib nasional = 16/40 × 100% = 40%. Lagu daerah = 12/40 × 100% = 30%. Selisih = 40% − 30% = 10%."},
+/*24*/{m:"Kritik & Apresiasi Musik",q:`Berikut beberapa tanggapan penonton terhadap penampilan vokal grup sekolah. Tanggapan yang <b>paling objektif dan santun</b> adalah …`,
+o:["\"Penampilannya jelek sekali, lebih baik tidak usah tampil.\"","\"Suara vokalnya kuat dan intonasinya tepat, tetapi tempo di bagian reff agak terburu-buru. Sebaiknya berlatih dengan metronom.\"","\"Bagus, karena penyanyinya teman saya.\"","\"Kostumnya kurang mahal, jadi penampilannya kurang menarik.\""],a:1,
+e:"Kritik yang baik bersifat objektif (berdasarkan unsur musik yang diamati, seperti intonasi dan tempo), seimbang (menyebut kelebihan dan kekurangan), santun, dan memberi saran membangun. Pilihan lain bersifat menghina, subjektif karena hubungan pribadi, atau tidak berkaitan dengan kualitas musik."},
+/*25*/{m:"Makna & Unsur Musik",q:`Perhatikan perbandingan dua lagu berikut.<div class="tbl"><table><tr><th></th><th>Lagu 1</th><th>Lagu 2</th></tr><tr><td>Makna</td><td>Duka mengenang pahlawan</td><td>Semangat berjuang</td></tr><tr><td>Tempo</td><td>Lambat</td><td>Cepat (mars)</td></tr><tr><td>Dinamika</td><td>Lembut</td><td>Keras</td></tr><tr><td>Artikulasi</td><td>Legato</td><td>Tegas, terputus</td></tr></table></div>Analisis yang tepat tentang hubungan makna dan unsur musik kedua lagu adalah …`,
+o:["Unsur musik tidak ada hubungannya dengan makna lagu","Kedua lagu seharusnya memakai tempo yang sama","Unsur musik dipilih untuk mendukung makna: lagu duka lambat-lembut-legato, lagu semangat cepat-keras-tegas","Lagu 2 salah karena lagu perjuangan harus lembut"],a:2,
+e:"Pencipta lagu memilih tempo, dinamika, dan artikulasi yang mendukung isi syair. Suasana duka cocok dengan tempo lambat, dinamika lembut, dan legato. Suasana semangat cocok dengan tempo cepat (gaya mars), dinamika keras, dan artikulasi tegas."},
+/*26*/{m:"Lagu Daerah Nusantara",q:`Sebuah lagu daerah dinyanyikan dalam bahasa Minang. Lagu itu menceritakan seorang perantau yang rindu pada kampung halamannya yang jauh di mata. Lagu tersebut berasal dari daerah …`,
+o:["Sumatra Barat","Sulawesi Selatan","Kalimantan Selatan","Jawa Barat"],a:0,
+e:"Bahasa Minang (Minangkabau) digunakan di Sumatra Barat. Contoh lagunya adalah \"Kampuang Nan Jauh di Mato\". Bahasa dalam lirik merupakan petunjuk utama asal daerah lagu: Sulawesi Selatan (bahasa Bugis/Makassar), Kalimantan Selatan (Banjar), Jawa Barat (Sunda)."},
+/*27*/{m:"Laporan Apresiasi Lagu",q:`Perhatikan langkah-langkah menulis laporan apresiasi lagu berikut.<div class="box">(1) Menilai dan memberi tanggapan terhadap lagu<br>(2) Mendengarkan/mengamati lagu dengan saksama<br>(3) Menyusun laporan apresiasi<br>(4) Mencatat identitas lagu dan unsur-unsur musiknya<br>(5) Menganalisis dan menafsirkan makna lagu</div>Urutan yang tepat adalah …`,
+o:["(2) – (5) – (4) – (1) – (3)","(4) – (2) – (5) – (3) – (1)","(2) – (4) – (1) – (5) – (3)","(2) – (4) – (5) – (1) – (3)"],a:3,
+e:"Tahapan apresiasi: mengamati/mendengarkan lagu (2) → mencatat identitas & unsur musik (4) → menganalisis dan menafsirkan makna (5) → menilai/memberi tanggapan (1) → menyusun laporan (3). Penilaian dilakukan setelah lagu dipahami."},
+/*28*/{m:"Birama 4/4 dan Tempo",q:`Sebuah lagu mars bersukat 4/4 dimainkan dengan tempo 120 ketukan per menit selama 2 menit. Banyaknya birama lagu tersebut adalah …`,
+o:["30 birama","60 birama","120 birama","240 birama"],a:1,
+e:"Jumlah ketukan = tempo × durasi = 120 × 2 = 240 ketukan. Birama 4/4 berisi 4 ketukan per birama, jadi banyak birama = 240 ÷ 4 = 60 birama."},
+/*29*/{m:"Unsur & Makna Lagu",q:`Pada upacara Hari Pahlawan, paduan suara membawakan lagu "Gugur Bunga" dengan tempo lambat, dinamika lembut, dan nada-nada disambung halus. Analisis yang tepat tentang pilihan unsur musik tersebut adalah …`,
+o:["Agar lagu cepat selesai dan upacara tidak lama","Karena paduan suara belum hafal lagu","Supaya terdengar meriah seperti lagu perayaan","Sesuai makna lagu yang berisi duka dan penghormatan kepada pahlawan, sehingga suasana khidmat dan haru tercipta"],a:3,
+e:"\"Gugur Bunga\" bermakna duka dan penghormatan kepada pahlawan yang gugur. Tempo lambat, dinamika lembut, dan legato menciptakan suasana khidmat dan haru yang sesuai dengan makna lagu dan acara mengenang pahlawan."},
+/*30*/{m:"Aransemen Lagu Daerah",q:`Dalam diskusi kelas tentang aransemen lagu daerah, muncul beberapa pendapat. Pernyataan yang <b>paling tepat</b> adalah …`,
+o:["Aransemen tidak boleh mengubah apa pun dari lagu aslinya","Aransemen boleh mengubah iringan, harmoni, tempo, atau alat musik, tetapi tetap mempertahankan melodi pokok, ciri khas, dan makna lagu","Aransemen berarti mengganti melodi dan syair lagu dengan yang baru","Aransemen lagu daerah hanya boleh memakai alat musik modern"],a:1,
+e:"Aransemen adalah penataan ulang lagu dengan menambah/mengubah unsur seperti iringan, harmoni, tempo, gaya, atau instrumen agar lebih menarik, tanpa menghilangkan melodi pokok, ciri khas daerah, dan makna lagu. Mengganti melodi dan syair berarti membuat lagu baru, bukan aransemen."},
+/*31*/{m:"Bentuk Penyajian Vokal (Kuartet)",q:`Empat siswa tampil menyanyi bersama. Masing-masing menyanyikan suara yang berbeda: sopran, alto, tenor, dan bass. Bentuk penyajian vokal berdasarkan jumlah penyajinya disebut …`,
+o:["Duet","Trio","Kuartet","Paduan suara"],a:2,
+e:"Penyajian vokal menurut jumlah penyaji: solo (1 orang), duet (2), trio (3), kuartet (4), kuintet (5), vokal grup (sekitar 4–10 orang), paduan suara (banyak orang, lebih dari 15). Empat orang disebut kuartet."},
+/*32*/{m:"Bentuk Penyajian Vokal (Trio)",q:`Sebanyak 30 siswa mengikuti pentas seni. Enam siswa bertugas sebagai pemain musik pengiring, sedangkan sisanya dibagi menjadi kelompok vokal trio. Banyaknya kelompok trio yang terbentuk adalah …`,
+o:["6 kelompok","8 kelompok","10 kelompok","12 kelompok"],a:1,
+e:"Siswa penyanyi = 30 − 6 = 24 orang. Trio beranggotakan 3 orang, jadi banyak kelompok = 24 ÷ 3 = 8 kelompok."},
+/*33*/{m:"Jenis Penyajian Musik",q:`Perhatikan tiga penampilan musik berikut.<div class="box">(1) Paduan suara bernyanyi tanpa iringan alat musik<br>(2) Ansambel angklung memainkan lagu tanpa penyanyi<br>(3) Band sekolah mengiringi penyanyi solo</div>Klasifikasi penyajian berdasarkan sumber bunyinya yang tepat adalah …`,
+o:["(1) instrumental, (2) vokal, (3) campuran","(1) campuran, (2) instrumental, (3) vokal","(1) vokal, (2) campuran, (3) instrumental","(1) vokal, (2) instrumental, (3) campuran"],a:3,
+e:"Berdasarkan sumber bunyi: musik vokal (sumber bunyi suara manusia, misalnya paduan suara a cappella), musik instrumental (sumber bunyi alat musik saja, misalnya ansambel angklung), dan musik campuran (vokal + alat musik, misalnya band mengiringi penyanyi)."},
+/*34*/{m:"Teknik Penyajian Vokal",q:`Dua kelompok vokal tampil bersama. Kelompok pertama menyanyikan satu bagian lagu, kemudian dijawab oleh kelompok kedua secara bergantian (saling bersahutan). Teknik penyajian ini disebut …`,
+o:["Antifonal","Unisono","Kanon","Solo"],a:0,
+e:"Antifonal adalah teknik menyanyi dua kelompok secara bergantian atau bersahutan. Unisono = semua menyanyikan nada yang sama bersamaan. Kanon = melodi yang sama dinyanyikan dengan waktu mulai berbeda (susul-menyusul). Solo = satu orang."},
+/*35*/{m:"Unsur Pendukung Pergelaran",q:`Ansambel sekolah akan memainkan alat musik yang suaranya lembut (gitar akustik dan suling) di aula yang sangat besar. Unsur pendukung pergelaran yang paling perlu disiapkan adalah …`,
+o:["Tata rias","Tata suara (sound system) yang memadai","Tata kostum","Dekorasi panggung"],a:1,
+e:"Di ruang besar, suara alat musik yang lembut tidak akan terdengar jelas hingga ke penonton belakang. Karena itu tata suara (mikrofon, pengeras suara, mixer) menjadi unsur pendukung yang paling penting untuk masalah ini. Tata rias, kostum, dan dekorasi tidak memperbaiki kejelasan bunyi."},
+/*36*/{m:"Teknik Pernapasan Vokal",q:`Saat bernyanyi, Dika sering kehabisan napas di tengah kalimat lagu sehingga suaranya terputus. Langkah latihan teknik vokal yang tepat untuk Dika adalah …`,
+o:["Bernapas dengan mengangkat bahu agar paru-paru penuh","Mengambil napas lewat mulut sebanyak-banyaknya setiap ketukan","Berlatih pernapasan diafragma: menghirup udara lewat hidung hingga perut mengembang, menahan sebentar, lalu mengeluarkannya perlahan dan teratur (misalnya dengan bunyi \"sss\")","Menyanyi lebih cepat supaya kalimat lagu cepat selesai"],a:2,
+e:"Pernapasan diafragma (perut) paling baik untuk bernyanyi karena dapat menampung udara lebih banyak dan mudah dikontrol. Latihan: tarik napas lewat hidung, perut mengembang (bahu tidak naik), tahan beberapa hitungan, keluarkan perlahan dan konstan. Pernapasan bahu membuat napas pendek dan tegang."},
+/*37*/{m:"Persiapan & Penyelarasan Nada",q:`Saat latihan ansambel, bunyi gitar, keyboard, dan biola terdengar tidak selaras (nadanya tidak sama tinggi). Tindakan persiapan yang tepat adalah …`,
+o:["Menyelaraskan (stem/tuning) semua alat musik berdasarkan satu nada acuan yang sama sebelum bermain","Meminta pemain biola memainkan lebih pelan","Mengabaikannya karena penonton tidak akan sadar","Mengganti lagu yang dimainkan"],a:0,
+e:"Penyelarasan nada (tuning/stem) dilakukan sebelum latihan dan pentas, dengan menyamakan semua alat musik pada satu nada acuan (misalnya nada A dari keyboard atau tuner). Tanpa tuning, ansambel akan terdengar sumbang."},
+/*38*/{m:"Ekspresi & Penjiwaan Musik",q:`Dua penyanyi membawakan lagu bersuasana haru.<div class="box">Penyanyi A: nada tepat, bernyanyi lembut, raut wajah sendu, gerak tubuh tenang.<br>Penyanyi B: nada tepat, tetapi tersenyum lebar dan bergoyang riang sepanjang lagu.</div>Evaluasi yang tepat terhadap ekspresi keduanya adalah …`,
+o:["Penyanyi B lebih baik karena terlihat ceria dan menghibur","Keduanya sama baik karena nadanya sama-sama tepat","Penyanyi A lebih tepat karena ekspresi dan penjiwaannya sesuai dengan suasana haru lagu","Keduanya kurang baik karena tidak memakai mikrofon"],a:2,
+e:"Ekspresi adalah ungkapan perasaan penyaji sesuai isi lagu, terlihat dari dinamika, raut wajah, dan gerak tubuh. Ketepatan nada saja belum cukup. Lagu haru menuntut ekspresi sendu dan tenang seperti penyanyi A; ekspresi riang penyanyi B bertentangan dengan suasana lagu."},
+/*39*/{m:"Interpretasi Partitur Musik",q:`Dua kelompok memainkan lagu dengan partitur yang sama persis, tetapi hasil penyajiannya terdengar berbeda. Penyebab utama perbedaan tersebut adalah …`,
+o:["Partitur yang digunakan salah cetak","Interpretasi (penafsiran) setiap kelompok berbeda dalam menerapkan tempo, dinamika, dan ekspresi, serta perbedaan kemampuan teknik","Lagu tersebut memiliki dua melodi","Salah satu kelompok tidak membaca partitur"],a:1,
+e:"Interpretasi adalah penafsiran penyaji terhadap karya musik. Walau partiturnya sama, tiap penyaji bisa menafsirkan sedikit berbeda dalam tempo, keras-lembut, penekanan, dan penjiwaan. Kemampuan teknik serta pengalaman penyaji juga memengaruhi hasilnya."},
+/*40*/{m:"Komposisi Paduan Suara",q:`Perhatikan jumlah anggota paduan suara berikut.<div class="tbl"><table><tr><th>Jenis suara</th><th>Sopran</th><th>Alto</th><th>Tenor</th><th>Bass</th></tr><tr><td>Jumlah</td><td>12</td><td>9</td><td>7</td><td>8</td></tr></table></div>Agar setiap jenis suara seimbang sama dengan jumlah sopran, tambahan anggota yang diperlukan seluruhnya adalah …`,
+o:["9 orang","10 orang","12 orang","14 orang"],a:2,
+e:"Target tiap suara = 12 orang. Alto perlu 12 − 9 = 3, tenor 12 − 7 = 5, bass 12 − 8 = 4. Total tambahan = 3 + 5 + 4 = 12 orang. Keseimbangan jumlah anggota tiap suara membuat harmoni paduan suara terdengar seimbang."},
+/*41*/{m:"Jenis Suara Paduan Suara",q:`Pembina menjelaskan bahwa paduan suara campuran terdiri atas suara perempuan dan laki-laki (SATB). Urutan jenis suara dari yang tertinggi ke terendah adalah …`,
+o:["Alto – Sopran – Bass – Tenor","Tenor – Bass – Sopran – Alto","Sopran – Tenor – Alto – Bass","Sopran – Alto – Tenor – Bass"],a:3,
+e:"SATB: Sopran (suara perempuan tinggi), Alto (suara perempuan rendah), Tenor (suara laki-laki tinggi), Bass (suara laki-laki rendah). Urutan dari tertinggi ke terendah: Sopran – Alto – Tenor – Bass."},
+/*42*/{m:"Musik Ansambel",q:`Perhatikan tabel ansambel berikut.<div class="tbl"><table><tr><th>Ansambel</th><th>Alat musik utama</th></tr><tr><td>P</td><td>Rekorder, pianika, trompet</td></tr><tr><td>Q</td><td>Biola, viola, cello, kontrabas</td></tr><tr><td>R</td><td>Drum, rebana, kendang, marakas</td></tr><tr><td>S</td><td>Gitar, keyboard, suling, rebana</td></tr></table></div>Ansambel Q termasuk jenis ansambel …`,
+o:["Ansambel tiup","Ansambel perkusi","Ansambel gesek","Ansambel campuran"],a:2,
+e:"Biola, viola, cello, dan kontrabas dimainkan dengan cara digesek (dengan bow), sehingga ansambel Q adalah ansambel gesek. P = ansambel tiup, R = ansambel perkusi, S = ansambel campuran."},
+/*43*/{m:"Ansambel Angklung",q:`Kelas IX-A berjumlah 32 siswa akan tampil dalam ansambel angklung. Tersedia 22 buah angklung dan setiap siswa pemegang angklung memainkan 2 angklung. Banyaknya siswa yang <b>tidak mendapat peran memegang angklung</b> adalah …`,
+o:["10 siswa","11 siswa","22 siswa","21 siswa"],a:3,
+e:"Siswa pemegang angklung = 22 ÷ 2 = 11 siswa. Siswa yang tidak memegang angklung = 32 − 11 = 21 siswa. Mereka dapat diberi peran lain, seperti pemain musik pengiring, dirigen, atau penyanyi."},
+/*44*/{m:"Tahapan Persiapan Pergelaran",q:`Perhatikan tahapan persiapan pentas ansambel berikut.<div class="box">(1) Gladi bersih<br>(2) Menentukan konsep dan lagu<br>(3) Latihan rutin<br>(4) Membentuk panitia dan membagi peran<br>(5) Pementasan</div>Urutan yang tepat adalah …`,
+o:["(2) – (4) – (3) – (1) – (5)","(4) – (2) – (1) – (3) – (5)","(2) – (3) – (4) – (1) – (5)","(4) – (3) – (2) – (5) – (1)"],a:0,
+e:"Urutan persiapan pergelaran: menentukan konsep/tema dan lagu (2) → membentuk panitia dan membagi peran (4) → latihan rutin (3) → gladi bersih, yaitu latihan terakhir lengkap seperti pentas sesungguhnya (1) → pementasan (5). Setelah pentas dilakukan evaluasi."},
+/*45*/{m:"Jadwal Latihan Pergelaran",q:`Menjelang pentas, latihan dilakukan 3 kali seminggu selama 2 minggu. Setiap pertemuan berlangsung 90 menit dengan pembagian: pemanasan 15 menit, latihan per kelompok 30 menit, dan latihan gabungan 45 menit. Total waktu latihan per kelompok selama 2 minggu adalah …`,
+o:["90 menit","180 menit (3 jam)","270 menit","540 menit"],a:1,
+e:"Jumlah pertemuan = 3 × 2 = 6 pertemuan. Latihan per kelompok = 6 × 30 menit = 180 menit = 3 jam. (Total seluruh latihan = 6 × 90 = 540 menit.)"},
+/*46*/{m:"Pelaksanaan Gladi Bersih",q:`Saat gladi bersih, pemain gitar utama jatuh sakit dan dipastikan tidak bisa tampil besok. Kebijakan pembagian peran yang paling tepat adalah …`,
+o:["Membatalkan seluruh pertunjukan","Tetap tampil tanpa gitar walaupun lagu menjadi tidak lengkap","Menunjuk pemain cadangan yang sudah menguasai lagu, lalu segera berlatih bersama agar penampilan tetap utuh","Memaksa pemain yang sakit untuk tetap tampil"],a:2,
+e:"Gladi bersih berfungsi untuk menemukan dan mengatasi masalah sebelum pentas. Solusi yang tepat adalah menyesuaikan pembagian peran dengan pemain cadangan yang menguasai materi, lalu berlatih bersama. Memaksa yang sakit tidak bijak, dan membatalkan pentas tidak perlu jika ada solusi."},
+/*47*/{m:"Kepanitiaan Pergelaran",q:`Perhatikan pembagian peran dalam pergelaran kelas berikut.<div class="tbl"><table><tr><th>Peran</th><th>Jumlah siswa</th></tr><tr><td>Penyanyi</td><td>12</td></tr><tr><td>Pemain musik</td><td>8</td></tr><tr><td>Pembawa acara</td><td>2</td></tr><tr><td>Tata panggung & tata suara</td><td>6</td></tr><tr><td>Dokumentasi</td><td>4</td></tr><tr><td>Kostum & rias</td><td>8</td></tr></table></div>Persentase siswa yang bertugas di balik layar adalah …`,
+o:["45%","40%","55%","30%"],a:0,
+e:"Total siswa = 12 + 8 + 2 + 6 + 4 + 8 = 40. Petugas di balik layar (tidak tampil di panggung): tata panggung & suara 6 + dokumentasi 4 + kostum & rias 8 = 18 siswa. Persentase = 18/40 × 100% = 45%."},
+/*48*/{m:"Etika & Sikap Panggung",q:`Saat tampil, seorang penyanyi lupa satu baris lirik. Sikap panggung yang paling tepat adalah …`,
+o:["Berhenti menyanyi dan meminta maaf kepada penonton","Tetap tenang, melanjutkan lagu tanpa berhenti, dan menjaga ekspresi hingga selesai","Menyalahkan pemain musik di depan penonton","Turun dari panggung sebelum lagu selesai"],a:1,
+e:"Etika panggung menuntut penyaji tetap tenang dan profesional. Kesalahan kecil sebaiknya ditutupi dengan terus melanjutkan penampilan (misalnya bersenandung atau masuk lagi di bagian berikutnya) sambil menjaga ekspresi. Berhenti, menyalahkan teman, atau meninggalkan panggung justru merusak penampilan."},
+/*49*/{m:"Tahapan & Etika Pertunjukan",q:`Perhatikan perilaku penyaji berikut.<div class="box">(1) Melakukan pemanasan vokal dan berdoa bersama<br>(2) Menjaga kontak mata dengan penonton dan fokus pada dirigen<br>(3) Merapikan alat musik dan mengikuti evaluasi bersama</div>Klasifikasi perilaku tersebut menurut tahapnya adalah …`,
+o:["(1) saat tampil, (2) sebelum tampil, (3) sesudah tampil","(1) sebelum tampil, (2) saat tampil, (3) sesudah tampil","(1) sesudah tampil, (2) saat tampil, (3) sebelum tampil","(1) sebelum tampil, (2) sesudah tampil, (3) saat tampil"],a:1,
+e:"Sebelum tampil: pemanasan, berdoa, memeriksa alat dan kostum. Saat tampil: fokus, menjaga kontak mata dan ekspresi, mengikuti dirigen. Sesudah tampil: memberi hormat, merapikan alat, dan melakukan evaluasi."},
+/*50*/{m:"Evaluasi Pergelaran Musik",q:`Hasil evaluasi rekaman pentas paduan suara kelas menunjukkan:<div class="box">• Tempo di bagian reff terlalu terburu-buru<br>• Suara alto tenggelam (kurang terdengar)<br>• Banyak penyanyi menunduk dan kurang ekspresif</div>Rencana tindak lanjut yang paling tepat adalah …`,
+o:["Mengganti semua anggota paduan suara","Hanya menambah jumlah alat musik pengiring","Tidak perlu ditindaklanjuti karena pentas sudah selesai","Berlatih dengan metronom untuk menjaga tempo, menyeimbangkan suara alto (menambah anggota/mengatur posisi dan mikrofon), serta melatih ekspresi dan kontak mata"],a:3,
+e:"Evaluasi pergelaran harus diikuti tindak lanjut yang menjawab setiap masalah: (1) tempo terburu-buru → latihan dengan metronom/dirigen; (2) alto tenggelam → seimbangkan jumlah anggota, posisi berdiri, atau mikrofon; (3) kurang ekspresif → latihan penjiwaan, ekspresi wajah, dan kontak mata. Tindak lanjut ini menjadi bekal pergelaran berikutnya."}
+];
+
+const L = ["a","b","c","d"];
+let st = {cur:0, ans:Array(50).fill(null), chk:Array(50).fill(false), doubt:Array(50).fill(false), list:false};
+const app = document.getElementById("app");
+const esc = s => s;
+
+function home(){
+  app.innerHTML = `
+  <div class="stage">
+    <div class="eyebrow">Latihan Asesmen Sumatif Akhir Semester</div>
+    <h1>Kuis Seni Budaya: Seni Musik</h1>
+    <p>Kelas IX · Semester Gasal · Tahun Ajaran 2026/2027 · SMP Negeri 2 Pabelan</p>
+    <div class="meta"><span>50 soal pilihan ganda</span><span>Tanpa batas waktu</span><span>Tombol Cek Jawaban tiap soal</span></div>
+    <div class="staff" aria-hidden="true"></div>
+  </div>
+  <h2 class="section-title">Materi yang diujikan di tes akhir semester</h2>
+  <div class="mat-list">${MATERI.map((m,i)=>`
+    <div class="mat"><h3><b>${i+1}</b>${m.t}</h3><p>${m.d}</p>
+    <div class="nums" aria-label="Nomor soal">${m.n.map(n=>`<span>No. ${n}</span>`).join("")}</div></div>`).join("")}
+  </div>
+  <div class="howto"><b>Cara mengerjakan</b><ul>
+    <li>Klik salah satu jawaban a, b, c, atau d (pilihan masih bisa diganti), lalu tekan tombol <b>Cek Jawaban</b> untuk melihat benar/salah beserta pembahasannya.</li>
+    <li>Gunakan tombol <b>Sebelumnya</b> dan <b>Berikutnya</b> untuk berpindah soal.</li>
+    <li>Klik <b>Ragu-ragu</b> untuk menandai soal yang ingin dipelajari ulang.</li>
+    <li>Klik tulisan <b>Daftar Soal</b> untuk melihat semua nomor beserta huruf jawabanmu.</li>
+  </ul></div>
+  <button class="btn-start" id="go">MULAI</button>`;
+  document.getElementById("go").onclick = ()=>{st.cur=0;quiz();window.scrollTo(0,0)};
+}
+
+function counts(final){
+  let b=0,s=0,d=0,j=0,u=0;
+  st.ans.forEach((x,i)=>{if(x!==null){j++; if(!st.chk[i])u++; if(final||st.chk[i]){x===Q[i].a?b++:s++}} if(st.doubt[i])d++});
+  return {b,s,d,j,u};
+}
+
+function quiz(){
+  const i = st.cur, q = Q[i], ans = st.ans[i], c = counts();
+  const done = st.chk[i];
+  app.innerHTML = `
+  <div class="topbar">
+    <span class="sub">Kuis Seni Musik · Kelas IX</span>
+    <button class="btn-list" id="tl" aria-expanded="${st.list}">Daftar Soal</button>
+  </div>
+  <div class="progress"><i style="width:${c.j/50*100}%"></i></div>
+  <div class="stats"><span>Terjawab <b>${c.j}</b>/50</span><span>Benar <b class="ok">${c.b}</b></span><span>Salah <b class="bad">${c.s}</b></span><span>Ragu-ragu <b class="dt">${c.d}</b></span></div>
+  <div id="grid" ${st.list?"":"hidden"}></div>
+  <div class="card">
+    <div class="qhead"><span class="qnum">Soal ${i+1} <small style="color:var(--muted);font-weight:600">dari 50</small></span><span class="tag">${q.m}</span></div>
+    <div class="qtext">${q.q}</div>
+    <div class="opts">${q.o.map((o,k)=>{
+      let cls="";
+      if(done){ if(k===q.a)cls="correct"; else if(k===ans)cls="wrong"; }
+      else if(k===ans) cls="picked";
+      return `<button class="opt ${cls}" data-k="${k}" aria-pressed="${k===ans}" ${done?"disabled":""}><span class="k">${L[k]}</span><span>${o}</span></button>`}).join("")}
+    </div>
+    ${done?`<div class="fb ${ans===q.a?"ok":"bad"}"><div class="v">${ans===q.a?"✓ Jawaban kamu benar!":"✗ Jawaban kamu salah"}</div>
+      <p>Jawabanmu: <b>${L[ans]}</b> · Kunci jawaban: <b>${L[q.a]}. ${q.o[q.a]}</b></p>
+      <p><b>Pembahasan:</b> ${q.e}</p></div>`:`<button class="check" id="ck" ${ans===null?"disabled":""}>Cek Jawaban</button><div class="hint">${ans===null?"Pilih satu jawaban, lalu tekan Cek Jawaban.":"Jawabanmu: <b>"+L[ans]+"</b>. Kamu masih bisa mengganti pilihan sebelum menekan Cek Jawaban."}</div>`}
+    <div class="nav">
+      <button id="pv" ${i===0?"disabled":""}>‹ Sebelumnya</button>
+      <button class="doubt-btn" id="dt" aria-pressed="${st.doubt[i]}">${st.doubt[i]?"✓ Ragu-ragu":"Ragu-ragu"}</button>
+      <button class="next" id="nx" ${i===49?"disabled":""}>Berikutnya ›</button>
+    </div>
+    <button class="finish" id="fin">Selesai & lihat hasil akhir</button>
+  </div>
+  <div id="confirm"></div>`;
+  if(st.list) drawGrid();
+  document.getElementById("tl").onclick=()=>{st.list=!st.list;quiz()};
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(st.chk[i])return;st.ans[i]=+b.dataset.k;quiz()});
+  const ck=document.getElementById("ck"); if(ck) ck.onclick=()=>{if(st.ans[i]===null)return;st.chk[i]=true;quiz()};
+  document.getElementById("pv").onclick=()=>{st.cur--;quiz();window.scrollTo(0,0)};
+  document.getElementById("nx").onclick=()=>{st.cur++;quiz();window.scrollTo(0,0)};
+  document.getElementById("dt").onclick=()=>{st.doubt[i]=!st.doubt[i];quiz()};
+  document.getElementById("fin").onclick=askFinish;
+}
+
+function drawGrid(){
+  const g=document.getElementById("grid");
+  g.className="grid";
+  g.innerHTML = Q.map((q,i)=>{
+    const a=st.ans[i]; let c="cell";
+    if(a!==null && st.chk[i]) c+= a===q.a?" ok":" bad";
+    else if(a!==null) c+=" picked";
+    if(st.doubt[i]) c+=" doubt";
+    if(i===st.cur) c+=" cur";
+    return `<button class="${c}" data-i="${i}" aria-label="Soal ${i+1}"><span class="n">${i+1}</span><span class="l">${a!==null?L[a]:"–"}</span></button>`}).join("")
+    + `<div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Benar</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Salah</span><span><i style="box-shadow:inset 0 -4px 0 var(--doubt)"></i>Ragu-ragu</span><span><i style="background:var(--sel-soft);border-color:var(--sel)"></i>Dipilih, belum dicek</span><span><i></i>Belum dijawab</span></div>`;
+  g.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{st.cur=+b.dataset.i;quiz()});
+}
+
+function askFinish(){
+  const c=counts(), box=document.getElementById("confirm");
+  const left=50-c.j;
+  box.innerHTML=`<div class="card" style="border-color:var(--brass)"><b>Selesaikan kuis?</b>
+  <p style="margin:6px 0 0">${left>0?`Masih ada <b>${left}</b> soal yang belum dijawab (dihitung salah). `:""}${c.u>0?`Ada <b>${c.u}</b> soal yang sudah dipilih tetapi belum dicek (tetap dinilai). `:""}${c.d>0?`Ada <b>${c.d}</b> soal bertanda ragu-ragu.`:""}</p>
+  <div class="nav"><button id="cb">Kembali mengerjakan</button><button class="next" id="cy">Ya, lihat hasil</button></div></div>`;
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("cb").onclick=()=>{box.innerHTML=""};
+  document.getElementById("cy").onclick=()=>{result("all");window.scrollTo(0,0)};
+}
+
+function result(filter){
+  const c=counts(true), nilai=Math.round(c.b/50*100);
+  let pred = nilai>=90?"Sangat baik! Kamu sudah sangat siap menghadapi ASAS.":nilai>=75?"Baik. Pelajari lagi soal yang salah supaya makin mantap.":nilai>=60?"Cukup. Ulangi materi yang persentasenya masih rendah.":"Perlu belajar lagi. Baca pembahasan setiap soal dengan teliti lalu ulangi kuis.";
+  const per = MATERI.map(m=>{const b=m.n.filter(n=>st.ans[n-1]===Q[n-1].a).length;return {t:m.t,b,n:m.n.length}});
+  const items = Q.map((q,i)=>({q,i,a:st.ans[i]})).filter(x=>{
+    if(filter==="ok") return x.a===x.q.a;
+    if(filter==="bad") return x.a!==x.q.a;
+    if(filter==="doubt") return st.doubt[x.i];
+    return true});
+  app.innerHTML = `
+  <div class="stage"><div class="eyebrow">Hasil Akhir</div><h1>Kuis Seni Musik Kelas IX</h1><p>${pred}</p><div class="staff" aria-hidden="true"></div></div>
+  <div class="score">
+    <div><b class="big">${nilai}</b><small>Nilai</small></div>
+    <div><b style="color:var(--ok)">${c.b}</b><small>Benar</small></div>
+    <div><b style="color:var(--bad)">${c.s}</b><small>Salah</small></div>
+    <div><b style="color:var(--muted)">${50-c.j}</b><small>Tidak dijawab</small></div>
+    <div><b style="color:var(--doubt)">${c.d}</b><small>Ragu-ragu</small></div>
+  </div>
+  <h2 class="section-title">Evaluasi per materi</h2>
+  <div class="perm">${per.map(p=>`<div class="bar"><span class="lab">${p.t}</span><span class="tr"><i style="width:${p.b/p.n*100}%"></i></span><span class="pc">${p.b}/${p.n}</span></div>`).join("")}
+  <p style="font-size:.88rem;color:var(--muted);margin:8px 0 0">${(()=>{const w=per.filter(p=>p.b/p.n<0.75).map(p=>p.t);return w.length?"Materi yang perlu dipelajari ulang: <b>"+w.join(", ")+"</b>.":"Semua materi sudah dikuasai dengan baik (≥ 75%)."})()}</p></div>
+  <h2 class="section-title">Pembahasan semua soal</h2>
+  <div class="filter">
+    ${[["all","Semua"],["ok","Benar"],["bad","Salah/kosong"],["doubt","Ragu-ragu"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("")}
+  </div>
+  ${items.length?items.map(({q,i,a})=>{const s=a===null?"none":a===q.a?"ok":"bad";
+    return `<div class="rev ${s}"><div class="h"><span>Soal ${i+1} · <span style="font-weight:600;color:var(--muted)">${q.m}</span>${st.doubt[i]?' <span style="color:var(--doubt)">· ragu-ragu</span>':""}</span><span class="st ${s}">${s==="ok"?"✓ Benar":s==="bad"?"✗ Salah":"– Tidak dijawab"}</span></div>
+    <div class="q">${q.q}</div>
+    <div class="a">Jawabanmu: <b>${a===null?"–":L[a]+". "+q.o[a]}</b><br>Kunci: <b style="color:var(--ok)">${L[q.a]}. ${q.o[q.a]}</b></div>
+    <div class="e"><b>Pembahasan:</b> ${q.e}</div></div>`}).join(""):`<p style="color:var(--muted)">Tidak ada soal pada kategori ini.</p>`}
+  <div class="again"><button class="s" id="bk">Kembali ke soal</button><button class="g" id="rs">Ulangi kuis dari awal</button></div>`;
+  app.querySelectorAll(".filter button").forEach(b=>b.onclick=()=>result(b.dataset.f));
+  document.getElementById("bk").onclick=()=>{quiz();window.scrollTo(0,0)};
+  document.getElementById("rs").onclick=()=>{st={cur:0,ans:Array(50).fill(null),chk:Array(50).fill(false),doubt:Array(50).fill(false),list:false};home();window.scrollTo(0,0)};
+}
+home();
+</script>
+
+</body></html>
